@@ -1,0 +1,26 @@
+the weather station on the hill records the wind and the rain every hour of the day.
+the machine learns the patterns of the storm and the sun from the records of the past.
+the model reads the data and the model writes the forecast for the town below the hill.
+the people of the town read the forecast in the morning and plan the work of the day.
+when the rain falls on the fields the river rises and the mill turns through the night.
+when the sun warms the valley the farmers walk the fields and tend the young green corn.
+the old keeper of the station checks the gauges and cleans the lens of the telescope.
+the wind turns the vane on the roof and the needle draws a line across the paper drum.
+the line tells a story of pressure falling slowly before the storm sweeps over the ridge.
+the storm passes in the night and the morning air is clear and cold above the valley.
+the model learns from every storm and every calm day written into the long records.
+a small model can guess the next words of the forecast quickly but sometimes wrongly.
+a large model checks the guesses of the small model and keeps the words that are right.
+when the guesses are right the forecast is written many words at a time and time is saved.
+when a guess is wrong the large model fixes the word and the writing starts again there.
+the two models work together and the forecast reaches the town before the rain begins.
+the keeper reads the forecast and rings the bell so the farmers bring the harvest in.
+the harvest rests dry in the barn while the rain drums on the roof through the night.
+in the spring the river carries the melted snow down from the ridge into the valley.
+in the summer the sun dries the fields and the dust rises behind the carts on the road.
+in the autumn the wind strips the leaves from the trees along the banks of the river.
+in the winter the snow settles on the station and the keeper feeds the stove with wood.
+the records grow year by year and the model grows wiser about the moods of the sky.
+the town trusts the forecast because the large model checks every word before it is sent.
+the small model grows better too because it learns from the corrections of the large one.
+together they write the story of the weather faster than either could write it alone.
