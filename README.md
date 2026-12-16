@@ -1,9 +1,8 @@
-# speculative-decoding-lab
+# Comparing sequential and parallel speculative decoding
 
-A minimal, dependency-light lab for understanding **speculative decoding** — the
-draft-and-verify trick behind most modern LLM inference speedups — and why
-**block (parallel) drafters** in the style of
-[DFlash](https://github.com/z-lab/dflash) beat classic autoregressive drafters.
+Compare an autoregressive drafter with a parallel block drafter inspired
+by [DFlash](https://github.com/z-lab/dflash). The lab models how proposal
+cost and acceptance rate affect speculative decoding speed.
 
 ## What it does
 
@@ -12,12 +11,12 @@ pass. Speculative decoding attacks this by letting a small **draft model**
 propose several tokens, which the large **target model** then verifies in a
 single parallel pass:
 
-- Each proposed token `t` is accepted with probability `min(1, p(t)/q(t))`,
-  where `p` is the target's distribution and `q` the drafter's.
-- On the first rejection, the token is resampled from `max(0, p − q)` and the
-  round restarts from there.
-- This is provably **lossless**: outputs follow the target's distribution
-  exactly, regardless of drafter quality.
+- For a token $`t`$ proposed by the draft distribution $`q`$, the acceptance
+  probability is $`\min(1,p(t)/q(t))`$, where $`p`$ is the target distribution.
+- At the first rejection, draw a replacement from the normalized positive
+  residual, proportional to $`\max(0,p-q)`$, then begin a new round.
+- This correction preserves the target distribution. Draft quality affects
+  how much work the decoder saves.
 
 The catch: classic drafters are themselves autoregressive, so drafting `k`
 tokens costs `k` draft passes — which caps end-to-end speedups. DFlash
@@ -42,19 +41,7 @@ speedup under a configurable draft/target latency ratio.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    P[Prompt] --> D{Drafter}
-    D -->|"AR: k passes"| B[k draft tokens + q distributions]
-    D -->|"Block: ~2 parallel sweeps"| B
-    B --> V["Target verification pass<br/>accept t with min(1, p/q)"]
-    V -->|accepted prefix| S[Committed tokens]
-    V -->|first rejection| R["Resample from max(0, p − q)"]
-    R --> S
-    V -->|all accepted| X[Bonus token from target]
-    X --> S
-    S -->|loop until n tokens| D
-```
+![Comparing sequential and parallel speculative decoding · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

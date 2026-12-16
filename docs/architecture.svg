@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1074" height="814" viewBox="0 0 1074 814" role="img" aria-labelledby="title description">
+  <title id="title">Comparing sequential and parallel speculative decoding · Architecture and data flow</title>
+  <desc id="description">Prompt → Drafter. Drafter → k draft tokens + q distributions (AR: k passes). Drafter → k draft tokens + q distributions (Block: ~2 parallel sweeps). k draft tokens + q distributions → Target verification pass accept t with min(1, p/q). Target verification pass accept t with min(1, p/q) → Committed tokens (accepted prefix). Target verification pass accept t with min(1, p/q) → Resample from max(0, p − q) (first rejection). Resample from max(0, p − q) → Committed tokens. Target verification pass accept t with min(1, p/q) → Bonus token from target (all accepted). Bonus token from target → Committed tokens. Committed tokens → Drafter (loop until n tokens).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="1072" height="812" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M652.69,68.29 C652.69,78.43 652.69,89.78 652.69,100.66" class="edge-bg"/><path d="M652.69,68.29 C652.69,78.43 652.69,89.78 652.69,100.66" class="edge"/><polygon class="arrow" points="656.29,100.32 652.69,110.62 649.08,100.32"/></g>
+    <g class="gray"><path d="M579.27,157.37 C547.85,164.58 514,178.66 494.69,205.99 481.08,225.26 479.81,251 482.57,273.62" class="edge-bg"/><path d="M579.27,157.37 C547.85,164.58 514,178.66 494.69,205.99 481.08,225.26 479.81,251 482.57,273.62" class="edge"/><polygon class="arrow" points="486.12,272.94 484.19,283.68 479,274.09"/></g>
+    <g class="gray"><path d="M651.06,183.38 C648.23,208.36 640.82,242.04 621.69,264.99 617.41,270.13 612.58,274.86 607.38,279.21" class="edge-bg"/><path d="M651.06,183.38 C648.23,208.36 640.82,242.04 621.69,264.99 617.41,270.13 612.58,274.86 607.38,279.21" class="edge"/><polygon class="arrow" points="609.78,281.92 599.38,285.23 605.44,276.16"/></g>
+    <g class="gray"><path d="M455.93,364.29 C443.55,375.9 429.73,388.87 416.74,401.05" class="edge-bg"/><path d="M455.93,364.29 C443.55,375.9 429.73,388.87 416.74,401.05" class="edge"/><polygon class="arrow" points="419.39,403.51 409.41,407.93 414.45,398.25"/></g>
+    <g class="gray"><path d="M222.83,477.54 C97.76,507.77 -53.01,563.41 18.69,647 67.46,703.87 267.53,720.69 404.53,725.45" class="edge-bg"/><path d="M222.83,477.54 C97.76,507.77 -53.01,563.41 18.69,647 67.46,703.87 267.53,720.69 404.53,725.45" class="edge"/><polygon class="arrow" points="404.3,721.83 414.48,725.77 404.06,729.04"/></g>
+    <g class="gray"><path d="M359.11,487.44 C354.92,508.13 349.65,534.12 345.08,556.68" class="edge-bg"/><path d="M359.11,487.44 C354.92,508.13 349.65,534.12 345.08,556.68" class="edge"/><polygon class="arrow" points="348.63,557.32 343.06,566.7 341.57,555.88"/></g>
+    <g class="gray"><path d="M399.48,647.34 C421.21,659.87 445.54,673.89 467.66,686.64" class="edge-bg"/><path d="M399.48,647.34 C421.21,659.87 445.54,673.89 467.66,686.64" class="edge"/><polygon class="arrow" points="469.16,683.34 476.28,691.61 465.56,689.59"/></g>
+    <g class="gray"><path d="M448.88,487.47 C463.91,494.71 479.36,502.41 493.69,510 527.35,527.84 563.89,549.19 594.1,567.4" class="edge-bg"/><path d="M448.88,487.47 C463.91,494.71 479.36,502.41 493.69,510 527.35,527.84 563.89,549.19 594.1,567.4" class="edge"/><polygon class="arrow" points="595.89,564.27 602.83,572.69 592.16,570.44"/></g>
+    <g class="gray"><path d="M625.06,643.22 C611.79,655.94 596.47,670.63 582.39,684.13" class="edge-bg"/><path d="M625.06,643.22 C611.79,655.94 596.47,670.63 582.39,684.13" class="edge"/><polygon class="arrow" points="585.18,686.45 575.25,690.98 580.19,681.25"/></g>
+    <g class="gray"><path d="M656.77,704.5 C743.44,684.6 845.69,652.19 845.69,610 845.69,325 845.69,325 845.69,325 845.69,270.56 853.41,246.18 816.69,205.99 796.63,184.04 767.62,170.7 739.55,162.58" class="edge-bg"/><path d="M656.77,704.5 C743.44,684.6 845.69,652.19 845.69,610 845.69,325 845.69,325 845.69,325 845.69,270.56 853.41,246.18 816.69,205.99 796.63,184.04 767.62,170.7 739.55,162.58" class="edge"/><polygon class="arrow" points="738.75,166.1 729.7,160 740.58,159.12"/></g>
+    <g class="ink"><rect class="node" x="579.69" y="0" width="146" height="68" rx="14"/><circle class="well" cx="610.69" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(597.49,20.8) scale(.55)"/><text x="673.69" y="40" class="main">Prompt</text></g>
+    <g class="amber"><rect class="node" x="579.69" y="115" width="146" height="68" rx="14"/><circle class="well" cx="610.69" cy="149" r="20"/><use xlink:href="#i-split" transform="translate(597.49,135.8) scale(.55)"/><text x="673.69" y="155" class="main">Drafter</text></g>
+    <g class="green"><rect class="node" x="379.69" y="288" width="232" height="76" rx="14"/><circle class="well" cx="410.69" cy="326" r="20"/><use xlink:href="#i-pen" transform="translate(397.49,312.8) scale(.55)"/><text x="516.69" y="320.5" class="main">k draft tokens + q</text><text x="516.69" y="343.5" class="main">distributions</text></g>
+    <g class="violet"><rect class="node" x="223.19" y="411" width="287" height="76" rx="14"/><circle class="well" cx="254.19" cy="449" r="20"/><use xlink:href="#i-shield" transform="translate(240.99,435.8) scale(.55)"/><text x="387.69" y="443.5" class="main">Target verification pass</text><text x="387.69" y="466.5" class="sub">accept t with min(1, p/q)</text></g>
+    <g class="blue"><rect class="node" x="418.69" y="694" width="238" height="68" rx="14"/><circle class="well" cx="449.69" cy="728" r="20"/><use xlink:href="#i-branch" transform="translate(436.49,714.8) scale(.55)"/><text x="558.69" y="734" class="main">Committed tokens</text></g>
+    <g class="violet"><rect class="node" x="181.69" y="571" width="306" height="76" rx="14"/><circle class="well" cx="212.69" cy="609" r="20"/><use xlink:href="#i-loop" transform="translate(199.49,595.8) scale(.55)"/><text x="355.69" y="603.5" class="main">Resample from max(0, p −</text><text x="355.69" y="626.5" class="main">q)</text></g>
+    <g class="violet"><rect class="node" x="514.69" y="575" width="290" height="68" rx="14"/><circle class="well" cx="545.69" cy="609" r="20"/><use xlink:href="#i-target" transform="translate(532.49,595.8) scale(.55)"/><text x="680.69" y="615" class="main">Bonus token from target</text></g>
+    <g class="gray"><rect class="pill" x="498.69" y="220.49" width="117" height="30" rx="10"/><text x="557.19" y="241.09" class="badge">AR: k passes</text></g>
+    <g class="gray"><rect class="pill" x="651.24" y="209.99" width="155" height="51" rx="10"/><text x="728.74" y="230.59" class="badge">Block: ~2 parallel</text><text x="728.74" y="251.59" class="badge">sweeps</text></g>
+    <g class="gray"><rect class="pill" x="22.69" y="594" width="141" height="30" rx="10"/><text x="93.19" y="614.6" class="badge">accepted prefix</text></g>
+    <g class="gray"><rect class="pill" x="358.5" y="514" width="125" height="30" rx="10"/><text x="421" y="534.6" class="badge">first rejection</text></g>
+    <g class="gray"><rect class="pill" x="562.41" y="514" width="114" height="30" rx="10"/><text x="619.41" y="534.6" class="badge">all accepted</text></g>
+    <g class="gray"><rect class="pill" x="849.69" y="434" width="168" height="30" rx="10"/><text x="933.69" y="454.6" class="badge">loop until n tokens</text></g>
+  </g>
+</svg>
